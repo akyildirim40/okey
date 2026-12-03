@@ -700,29 +700,6 @@
         });
         html += '</tbody></table>';
 
-        html += '<h3 style="margin:24px 0 16px;color:#333;font-size:16px;">Toplam Puan</h3><div class="ranking-table">';
-        var currentRank = 1;
-        var prevScore = null;
-        stats.rankings.forEach(function(p, i) {
-            if (prevScore !== null && p.totalPoints < prevScore) { currentRank++; }
-            html += '<div class="ranking-row"><div class="ranking-position">' + currentRank + '</div><div class="ranking-name">' + p.name + '</div><div class="ranking-score">' + p.totalPoints + '</div></div>';
-            prevScore = p.totalPoints;
-        });
-        html += '</div>';
-
-        // Toplam Puan over-time chart
-        html += '<div style="margin:24px 0;">';
-        html += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;">';
-        html += '<span style="font-size:16px;font-weight:700;color:#333;">Toplam Puan — Over Time</span>';
-        html += '<div style="display:flex;align-items:center;gap:8px;">';
-        html += '<span id="tp-game-count" style="font-size:12px;color:#888;"></span>';
-        html += '<button id="tp-reset-btn" onclick="resetTpZoom()" style="display:none;align-items:center;gap:4px;padding:4px 10px;border-radius:12px;border:1.5px solid #4a7c2c;background:#f4f9f4;color:#4a7c2c;font-size:12px;font-weight:600;cursor:pointer;">↺ Reset</button>';
-        html += '</div></div>';
-        html += '<div id="tp-legend" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;"></div>';
-        html += '<div style="font-size:11px;color:#bbb;margin-bottom:8px;">🔍 Scroll or pinch to zoom · drag to pan</div>';
-        html += '<div style="position:relative;height:260px;cursor:grab;"><canvas id="tp-chart"></canvas></div>';
-        html += '</div>';
-
         html += '<h3 style="margin:24px 0 16px;color:#333;font-size:16px;">Yeni Skor</h3><div style="font-size:12px;color:#999;margin-bottom:12px;">' + yeniSkorRubricLabel(maxSeason) + '</div><div class="ranking-table">';
         currentRank = 1;
         prevScore = null;
@@ -744,6 +721,29 @@
         html += '<div id="ys-legend" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;"></div>';
         html += '<div style="font-size:11px;color:#bbb;margin-bottom:8px;">🔍 Scroll or pinch to zoom · drag to pan</div>';
         html += '<div style="position:relative;height:260px;cursor:grab;"><canvas id="ys-chart"></canvas></div>';
+        html += '</div>';
+
+        html += '<h3 style="margin:24px 0 16px;color:#333;font-size:16px;">Toplam Puan</h3><div class="ranking-table">';
+        var currentRank = 1;
+        var prevScore = null;
+        stats.rankings.forEach(function(p, i) {
+            if (prevScore !== null && p.totalPoints < prevScore) { currentRank++; }
+            html += '<div class="ranking-row"><div class="ranking-position">' + currentRank + '</div><div class="ranking-name">' + p.name + '</div><div class="ranking-score">' + p.totalPoints + '</div></div>';
+            prevScore = p.totalPoints;
+        });
+        html += '</div>';
+
+        // Toplam Puan over-time chart
+        html += '<div style="margin:24px 0;">';
+        html += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;">';
+        html += '<span style="font-size:16px;font-weight:700;color:#333;">Toplam Puan — Over Time</span>';
+        html += '<div style="display:flex;align-items:center;gap:8px;">';
+        html += '<span id="tp-game-count" style="font-size:12px;color:#888;"></span>';
+        html += '<button id="tp-reset-btn" onclick="resetTpZoom()" style="display:none;align-items:center;gap:4px;padding:4px 10px;border-radius:12px;border:1.5px solid #4a7c2c;background:#f4f9f4;color:#4a7c2c;font-size:12px;font-weight:600;cursor:pointer;">↺ Reset</button>';
+        html += '</div></div>';
+        html += '<div id="tp-legend" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;"></div>';
+        html += '<div style="font-size:11px;color:#bbb;margin-bottom:8px;">🔍 Scroll or pinch to zoom · drag to pan</div>';
+        html += '<div style="position:relative;height:260px;cursor:grab;"><canvas id="tp-chart"></canvas></div>';
         html += '</div>';
 
         html += '<h3 style="margin:24px 0 16px;color:#333;font-size:16px;">Detailed Player Stats</h3>';
@@ -886,21 +886,6 @@
         });
         html += '</tbody></table>';
 
-        // Toplam Puan
-        html += '<h4 style="margin:20px 0 10px;color:#333;font-size:15px;">Toplam Puan</h4><div class="ranking-table">';
-        var rank = 1, prev = null;
-        stats.rankings.forEach(function(p) {
-            if (prev !== null && p.totalPoints < prev) rank++;
-            html += '<div class="ranking-row"><div class="ranking-position">' + rank + '</div><div class="ranking-name">' + p.name + '</div><div class="ranking-score">' + p.totalPoints + '</div></div>';
-            prev = p.totalPoints;
-        });
-        html += '</div>';
-
-        // Toplam Puan over-time chart
-        html += '<div style="margin:20px 0;"><div style="font-size:14px;font-weight:700;color:#333;margin-bottom:8px;">Toplam Puan — Over Time</div>';
-        html += '<div id="' + sid + '-tp-legend" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;"></div>';
-        html += '<div style="position:relative;height:220px;"><canvas id="' + sid + '-tp-chart"></canvas></div></div>';
-
         // Yeni Skor
         html += '<h4 style="margin:20px 0 10px;color:#333;font-size:15px;">Yeni Skor</h4>';
         html += '<div style="font-size:12px;color:#999;margin-bottom:10px;">' + yeniSkorRubricLabel(seasonNum) + '</div>';
@@ -917,6 +902,21 @@
         html += '<div style="margin:20px 0;"><div style="font-size:14px;font-weight:700;color:#333;margin-bottom:8px;">Yeni Skor — Over Time</div>';
         html += '<div id="' + sid + '-ys-legend" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;"></div>';
         html += '<div style="position:relative;height:220px;"><canvas id="' + sid + '-ys-chart"></canvas></div></div>';
+
+        // Toplam Puan
+        html += '<h4 style="margin:20px 0 10px;color:#333;font-size:15px;">Toplam Puan</h4><div class="ranking-table">';
+        var rank = 1, prev = null;
+        stats.rankings.forEach(function(p) {
+            if (prev !== null && p.totalPoints < prev) rank++;
+            html += '<div class="ranking-row"><div class="ranking-position">' + rank + '</div><div class="ranking-name">' + p.name + '</div><div class="ranking-score">' + p.totalPoints + '</div></div>';
+            prev = p.totalPoints;
+        });
+        html += '</div>';
+
+        // Toplam Puan over-time chart
+        html += '<div style="margin:20px 0;"><div style="font-size:14px;font-weight:700;color:#333;margin-bottom:8px;">Toplam Puan — Over Time</div>';
+        html += '<div id="' + sid + '-tp-legend" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;"></div>';
+        html += '<div style="position:relative;height:220px;"><canvas id="' + sid + '-tp-chart"></canvas></div></div>';
 
         // Detailed Player Stats
         html += '<h4 style="margin:20px 0 10px;color:#333;font-size:15px;">Detailed Player Stats</h4>';
